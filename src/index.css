@@ -52,6 +52,7 @@ h1{font-size:18px;line-height:1.7}h2,.toolbar h2{font-size:14px;line-height:1.7}
 
 :root{--png-grid:repeating-conic-gradient(#dedede 0 25%,#f6f6f6 0 50%) 0 0/16px 16px}
 .tree-window,.graph-viewport{background:var(--png-grid)}
+.tree-window{--png-grid:repeating-conic-gradient(#888 0 25%,#989898 0 50%) 0 0/16px 16px}
 .graph-plane{background:none;transform-origin:top left}
 .graph-plane .node-title{color:#242424;text-shadow:none}
 .graph-plane svg{color:#606060}
