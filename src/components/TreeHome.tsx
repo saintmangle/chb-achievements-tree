@@ -49,10 +49,6 @@ export function TreeHome({ branches, selected, ratios, onSelect, onOpen }: { bra
         // Original leaf fill is RGB(36,107,65). Preserve its ink contours.
         const shade = Math.min(1, source.data[i + 1] / 107);
         for (let k = 0; k < 3; k++) out.data[i + k] = palette[branch][k] * shade;
-      } else {
-        // Lift the brown wood to white, retaining the original black line work.
-        const light = Math.min(255, source.data[i] * 255 / 85);
-        out.data[i] = out.data[i + 1] = out.data[i + 2] = light;
       }
     }
     ctx.putImageData(out,0,0);
@@ -60,7 +56,7 @@ export function TreeHome({ branches, selected, ratios, onSelect, onOpen }: { bra
   useEffect(()=>{const image=new Image();image.onload=()=>{const ctx=canvas.current?.getContext('2d');if(!ctx)return;ctx.drawImage(image,0,0,800,1000);original.current=ctx.getImageData(0,0,800,1000);segment(original.current);paint();};image.src=import.meta.env.BASE_URL+'art/tree.png';},[]);
   useEffect(()=>{paint();},[ratios,selected]);
   return <TreeViewport>
-    <canvas style={{background: `url("${import.meta.env.BASE_URL}art/ground.png") center bottom / 100% auto no-repeat`}} ref={canvas} width={800} height={1000} role="img" aria-label="Твоё дерево достижений: листва окрашивается по мере выполнения" />
+    <canvas ref={canvas} width={800} height={1000} role="img" aria-label="Твоё дерево достижений: листва окрашивается по мере выполнения" />
     <img src={import.meta.env.BASE_URL+'art/branch-labels.png'} alt="" draggable={false}
       style={{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none',userSelect:'none'}} />
     {branches.filter(b=>b.id<=15&&b.active!==false).map(b=>{const p=treeAreas[b.id-1];if(!p)return null;return <button key={b.id} className={'tree-hit '+(selected===b.id?'selected':'')} style={{left:p[0]+'%',top:p[1]+'%',width:p[2]+'%',height:p[3]+'%'}} aria-label={b.title} aria-pressed={selected===b.id} onClick={()=>selected===b.id?onOpen(b.id):onSelect(b.id)}></button>})}
