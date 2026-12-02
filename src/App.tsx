@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTelegramAuth, isDemo } from './hooks/useTelegramAuth';
 import { useAppData } from './hooks/useAppData';
 import { TreeHome } from './components/TreeHome';
-import { AchievementGraph } from './components/AchievementGraph';
+import { BranchList } from './components/BranchList';
 import { AdminPanel } from './components/AdminPanel';
 import { shareCard } from './lib/shareCard';
 import { decodeAchievement } from './lib/sharing';
@@ -41,7 +41,7 @@ export default function App() {
  </>:<section className="branch-screen" style={current?.background_url?{backgroundImage:`linear-gradient(#1b211ee6,#1b211ee6),url("${current.background_url.replaceAll('"','%22')}")`}:undefined}>
  <div className="toolbar"><button onClick={()=>{if(leave())setBranch(null);}}>← Дерево</button><span className="muted">Ачивок: {items.length} · Выполнено: {items.filter(a=>completed[a.id]).length}</span></div>
  <div className="branch-nav"><button aria-label="Предыдущая ветвь" onClick={()=>open(branches[(branches.findIndex(b=>b.id===branch)-1+branches.length)%branches.length].id)}>‹</button><select aria-label="Ветвь" value={branch} onChange={e=>open(Number(e.target.value))}>{branches.map(b=><option key={b.id} value={b.id}>{b.title}</option>)}</select><button aria-label="Следующая ветвь" onClick={()=>open(branches[(branches.findIndex(b=>b.id===branch)+1)%branches.length].id)}>›</button></div>
- <AchievementGraph key={branch} items={items} title={current?.title||'Мои достижения'} selected={selected} completed={completed} onSelect={id=>{if(leave())setSelected(id);}}/>
+ <BranchList key={branch} items={items} title={current?.title||'Мои достижения'} selected={selected} completed={completed} onSelect={id=>{if(leave())setSelected(id);}}/>
  {personal&&<form className="custom-form" onSubmit={async e=>{e.preventDefault();if(await app.addCustom(customText))setCustomText('');}}><label>Своя ачивка · {data.custom.length}/67<input maxLength={280} required value={customText} onChange={e=>setCustomText(e.target.value)} placeholder="Что хочется однажды отметить?"/></label><button className="primary" disabled={busy||data.custom.length>=67||!customText.trim()}>Добавить</button></form>}
  {chosen&&<article ref={card} className="achievement-card" key={chosen.id}><button className="close" aria-label="Закрыть достижение" onClick={leave}>×</button><small>{completed[chosen.id]?'✓ ВЫПОЛНЕНО':'ЕЩЁ ВПЕРЕДИ'}</small><h2>{chosen.title}</h2><p>{chosen.description}</p>{chosen.requires&&<p className="muted">Продолжение: {active.find(a=>a.id===chosen.requires)?.title}</p>}<button className={'primary '+(completed[chosen.id]?'completed':'')} disabled={busy} onClick={()=>void(personal?app.toggleCustom(chosen.id):app.toggle(chosen.id))}>{completed[chosen.id]?'Снять отметку':'Выполнено'}</button>
  <div className="card-actions">{!personal&&<button className="save-achievement" disabled={busy||saving} onClick={async()=>{
