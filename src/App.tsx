@@ -28,7 +28,11 @@ export default function App() {
  if(auth.status!=='ready')return <main className="gate"><h1>Ачивки в реальной жизни</h1><p>{auth.status==='loading'?'Открываем дерево…':auth.error||'Открой миниапку через Telegram, чтобы сохранить свой прогресс.'}</p></main>;
  if(app.loading)return <main className="gate"><p>Собираем твоё дерево…</p></main>;
  if(!app.ready)return <main className="gate"><h1>Не удалось открыть дерево</h1><p role="alert">{app.error}</p><button onClick={()=>void app.reload().catch(e=>app.setError(e.message))}>Повторить загрузку</button></main>;
- const ratios={...data.visuals};for(const b of branches){if(ratios[b.id]===undefined){const list=active.filter(a=>a.branch_id===b.id);ratios[b.id]=list.length?list.filter(a=>data.progress[a.id]).length/list.length:0;}}
+ const ratios: Record<number, number> = {};
+ for (const b of branches) {
+   const list = active.filter(a => a.branch_id === b.id);
+   ratios[b.id] = list.length ? list.filter(a => data.progress[a.id]).length / list.length : 0;
+ }
  return <main className="app">
  {isDemo&&<div className="demo">Демо · данные хранятся только в этом браузере</div>}
  <header><span className="brand">CHB</span><span className="counter">{active.filter(a=>data.progress[a.id]).length} / {active.length}</span></header>
