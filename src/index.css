@@ -51,7 +51,11 @@ h1{font-size:18px;line-height:1.7}h2,.toolbar h2{font-size:14px;line-height:1.7}
 
 
 :root{--png-grid:repeating-conic-gradient(#dedede 0 25%,#f6f6f6 0 50%) 0 0/16px 16px}
-body,.app,.gate,.branch-screen,.tree-window.tree-static,.graph-viewport,.achievement-card{background:var(--png-grid)!important;color:#242424}
-.app :is(.brand,.counter,label,small,.muted,.node-title),.gate p,.achievement-card p{color:#242424;text-shadow:none}
-.app button small{color:inherit}
+.tree-window,.graph-viewport{background:var(--png-grid)}
+.graph-plane{background:none;transform-origin:top left}
+.graph-plane .node-title{color:#242424;text-shadow:none}
 .graph-plane svg{color:#606060}
+.graph-scroll-area{min-height:100%;display:grid;place-items:center}
+.graph-scaled{overflow:hidden;position:relative}
+.graph-scale-controls{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}
+.graph-scale-controls button{min-height:40px}
